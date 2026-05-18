@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Feed {
+  id            String @id @default(uuid())
+  item_id       String
+  sku_id        String
+  product_name  String
+  brand_name    String
+  category      String
+  current_price Int
+
+  createdAt DateTime @default(now())
+}
